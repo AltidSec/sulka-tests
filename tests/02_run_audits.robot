@@ -4,10 +4,13 @@ Library          SSHLibrary
 Resource         ../resources/kas.resource
 Resource         ../resources/ssh.resource
 Resource         ../resources/versions.resource
+# Development mode, which the development fragment enables, also enables debugging.
+# That relaxes the hardening that the expected results are measured with, so disable it.
 Suite Setup      Run Keywords
 ...    Add Common Build Configuration
 ...    AND    Add Common User Configuration
 ...    AND    Add Sulka Configuration    SULKA_EXTRA_COMPLIANCY = "1"
+...    AND    Add Sulka Configuration    SULKA_ENABLE_DEBUGGING = "0"
 ...    AND    Add Sulka Configuration    SULKA_ENABLE_READ_ONLY_ROOTFS = "0"
 ...    AND    Add Sulka Configuration    IMAGE_FSTYPES:append = " ext4"
 ...    AND    Add Sulka Configuration    QB_DEFAULT_FSTYPE = "ext4"
